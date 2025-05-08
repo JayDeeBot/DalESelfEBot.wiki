@@ -3,7 +3,7 @@
 
 ## 📌 Purpose
 
-The **Image Processing Subsystem** captures a live webcam feed and processes it into an **edge-detected image**, optionally removing the background upon GUI request. The resulting edge image is passed to the **path planning** that generates tool paths.
+The **Image Processing Subsystem** captures a live webcam feed and processes it into an **edge-detected image**, optionally removing the background upon GUI request. The resulting edge image is passed to the **Toolpath Planning Subsystem** through the GUI to generate tool paths for the robot arm.
 
 ---
 
