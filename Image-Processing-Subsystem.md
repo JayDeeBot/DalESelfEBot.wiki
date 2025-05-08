@@ -1,7 +1,3 @@
----
-title: Image Processing Subsystem
-layout: default
----
 
 # 🖼️ Image Processing Subsystem
 
