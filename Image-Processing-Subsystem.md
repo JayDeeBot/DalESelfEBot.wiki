@@ -40,6 +40,12 @@ To launch all three nodes together, build the project packages and use the follo
 ```bash
 ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
 ```
+To check which webcam Ids availiable, install and run the following command which will list camera devices connected to the systems:
+```bash
+sudo apt install v4l-utils
+v4l2-ctl --list-devices
+```
+
 If no webcam id is provided, the launcher will default to using id 0.
 
 To visualize the results from the image processor subsystem, launch the GUI
