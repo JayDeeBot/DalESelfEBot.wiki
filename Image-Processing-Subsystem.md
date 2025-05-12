@@ -35,7 +35,7 @@ The subsystem includes the following ROS 2 nodes:
 
 ## ⚙️ Launch Instructions
 
-To launch all three nodes together, use the following command in terminal after building the package:
+To launch all three nodes together, build the project packages and use the following command in a terminal:
 
 ```bash
 ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
