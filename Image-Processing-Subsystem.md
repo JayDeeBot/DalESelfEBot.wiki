@@ -39,4 +39,6 @@ To launch all three nodes together, use the following command:
 
 ```bash
 ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
+
 if no webcam id is provided, the launcher will default to using id 0
+To visualize the results from the image processor, launch the GUI
