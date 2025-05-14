@@ -47,7 +47,7 @@ v4l2-ctl --list-devices
 
 ![image](https://github.com/user-attachments/assets/1bcafaab-aa0b-4f34-8a89-7d9c28a29cee)
 
-To find the camera index, read the output of /dev/video* where * is the camera's index.
+The terminal output should look similar to the above, listing all connect camera devices. To find the camera index, read the output "/dev/video*" where * is the camera's index. Some webcams may have multiple index so try them all to see which one works.
 
 If no webcam id is provided, the launcher will default to using id 0.
 
