@@ -19,7 +19,7 @@ The subsystem includes the following ROS 2 nodes:
   - Real-time control of:
     - Brightness
     - Contrast
-    - Exposure
+    - Exposure 
     - Gain
 
 ### 🔹 edge_pub
@@ -35,16 +35,19 @@ The subsystem includes the following ROS 2 nodes:
 
 ## ⚙️ Launch Instructions
 
-To launch all three nodes together, build the project packages and use the following command in a terminal:
+Install the image_prc and image_interface package and dependencies following the steps in the user manual page. Afterwards, to launch all three main nodes together, use the following command in a terminal:
 
 ```bash
 ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
 ```
-To check which webcam Ids availiable, install and run the following command which will list camera devices connected to the systems:
+To check which webcam Ids availiable, run the following command which will list camera devices connected to the systems:
 ```bash
-sudo apt install v4l-utils
 v4l2-ctl --list-devices
 ```
+
+![image](https://github.com/user-attachments/assets/1bcafaab-aa0b-4f34-8a89-7d9c28a29cee)
+
+To find the camera index, read the output of /dev/video* where * is the camera's index.
 
 If no webcam id is provided, the launcher will default to using id 0.
 
