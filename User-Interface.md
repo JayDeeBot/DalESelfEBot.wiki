@@ -1,0 +1,1 @@
+The User Interface has been designed in straight forward and simplistic design. It is important that members of the public with basic computer skills can operate the Dal-e-self-e Bot as it is a public attraction.
