@@ -55,10 +55,14 @@ This manual guides you through setting up and using the DalESelfieBot system, fr
 ## 💻 Software Setup
 0. Clone the DalESelfEBot package into your ros2 workspace.
 
-1.Run the following command to download to python dependencies for the image processor subsystem
+1.Run the following command to download to dependencies for the image processor subsystem
  ```bash
+sudo apt update
 pip install "Pillow>=9.0.0" "rembg>=2.0.0" "onnxruntime>=1.10.0" "numpy>=1.21.0,<2.0"
+sudo apt install v4l-utils
+
    ```
+
 
 2. **Build the Workspace**
    ```bash
