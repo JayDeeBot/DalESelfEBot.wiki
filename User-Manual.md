@@ -55,12 +55,15 @@ This manual guides you through setting up and using the DalESelfieBot system, fr
 ## 💻 Software Setup
 0. Clone the DalESelfEBot package into your ros2 workspace.
 
-1.Run the following command to download to dependent pytho
+1.Run the following command to download to python dependencies for the image processor subsystem
+ ```bash
+pip install "Pillow>=9.0.0" "rembg>=2.0.0" "onnxruntime>=1.10.0" "numpy>=1.21.0,<2.0"
+   ```
 
 2. **Build the Workspace**
    ```bash
    cd ~/ros2_ws
-   colcon build --packages-select ur3_control ur3_localisation --symlink-install
+   colcon build --packages-select ur3_control ur3_localisation img_prc img_prc_interface --symlink-install
    source install/setup.bash
    ```
 
