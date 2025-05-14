@@ -48,18 +48,23 @@ This manual guides you through setting up and using the DalESelfieBot system, fr
 4. **Enable Freedrive Mode**
    - Use the **freedrive button** or activate it via the pendant to calibrate the canvas later.
 
+5. **Connect Webcam to Computer**
+   - If using a virtual machine, ensure that the webcam device is connected to the VM through the VM settings
 ---
 
 ## 💻 Software Setup
+0. Clone the DalESelfEBot package into your ros2 workspace.
 
-1. **Build the Workspace**
+1.Run the following command to download to dependent pytho
+
+2. **Build the Workspace**
    ```bash
    cd ~/ros2_ws
    colcon build --packages-select ur3_control ur3_localisation --symlink-install
    source install/setup.bash
    ```
 
-2. **Connect to the Robot**
+3. **Connect to the Robot**
    ```bash
    ros2 launch ur_robot_driver ur_control.launch.py \
        ur_type:=ur3e \
@@ -67,7 +72,7 @@ This manual guides you through setting up and using the DalESelfieBot system, fr
        launch_rviz:=true
    ```
 
-3. **Launch MoveIt (Optional)**
+341. . **Launch MoveIt (Optional)**
    ```bash
    ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur3e
    ```
