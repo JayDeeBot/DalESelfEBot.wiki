@@ -63,10 +63,10 @@ sudo apt install v4l-utils
 
    ```
 
-
 2. **Build the Workspace**
    ```bash
    cd ~/ros2_ws
+   rosdep install --from-paths src --ignore-src -r -y
    colcon build --packages-select ur3_control ur3_localisation img_prc img_prc_interface --symlink-install
    source install/setup.bash
    ```
@@ -112,20 +112,35 @@ sudo apt install v4l-utils
    ```bash
    ros2 launch ur3_control moveit_stack.launch.py ur_type:=ur3e
    ```
+2. **Launch the Image Processing System**
+   ```bash
+   ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
+   ```
+   To check which webcam Ids available, run the following command which will list camera devices connected to the systems:
+   ```bash
+   v4l2-ctl --list-devices
+   ```
 
-2. **Use the GUI**
+  ![image](https://github.com/user-attachments/assets/1bcafaab-aa0b-4f34-8a89-7d9c28a29cee)
+
+  The terminal output should appear similar to the above, listing all connected camera devices. To find the camera index, read the output "/dev/video*"  
+  where * is the camera's index. Some webcams may have multiple index so try them all to see which one works.
+
+  If no webcam id is provided, the launcher will default to using id 0.
+
+3. **Use the GUI**
    - Open the GUI interface.
    - Click **Capture Image** to take a selfie.
    - Review the processed image.
    - Click **Start Drawing** to begin.
 
-3. **Continue Execution (If Needed)**
+4. **Continue Execution (If Needed)**
    - If prompted, publish:
      ```bash
      ros2 topic pub /continue_execution std_msgs/msg/Empty "{}"
      ```
 
-4. **Shutdown the System**
+5. **Shutdown the System**
    ```bash
    ros2 topic pub /shutdown std_msgs/msg/Empty "{}"
    ```
@@ -172,3 +187,4 @@ DalESelfieBot Team:
 - Wil Coxon – End Effector & GUI
 
 For support, please raise a GitHub issue or consult the system documentation.
+***
