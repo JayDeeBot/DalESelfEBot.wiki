@@ -35,20 +35,20 @@ The subsystem includes the following ROS 2 nodes:
 
 ## ⚙️ Launch Instructions
 
-Install the image_prc and image_interface package and dependencies following the steps in the user manual page. Afterwards, to launch all three main nodes together, use the following command in a terminal:
+Install the image_prc, image_interface package and dependencies following the steps in the user manual page. Afterwards, to launch all three main Ros2 nodes of the image processor together, use the following command in a terminal:
 
 ```bash
 ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
 ```
-To check which webcam Ids availiable, run the following command which will list camera devices connected to the systems:
+To check which webcam Ids available, run the following command which will list camera devices connected to the systems:
 ```bash
 v4l2-ctl --list-devices
 ```
 
 ![image](https://github.com/user-attachments/assets/1bcafaab-aa0b-4f34-8a89-7d9c28a29cee)
 
-The terminal output should look similar to the above, listing all connect camera devices. To find the camera index, read the output "/dev/video*" where * is the camera's index. Some webcams may have multiple index so try them all to see which one works.
+The terminal output should appear similar to the above, listing all connected camera devices. To find the camera index, read the output "/dev/video*" where * is the camera's index. Some webcams may have multiple index so try them all to see which one works.
 
 If no webcam id is provided, the launcher will default to using id 0.
 
-To visualize the results from the image processor subsystem, launch the GUI
+To visualize the results from the image processor subsystem, launch the GUI.
