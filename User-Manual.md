@@ -45,136 +45,61 @@ This manual guides you through setting up and using the DalESelfieBot system, fr
      - Set `Host IP` = your computer’s Ethernet IP (e.g., `192.168.0.100`)
      - Ensure `Host name` is correct.
 
-4. **Enable Freedrive Mode**
-   - Use the **freedrive button** or activate it via the pendant to calibrate the canvas later.
-
-5. **Connect Webcam to Computer**
-   - If using a virtual machine, ensure that the webcam device is connected to the VM through the VM settings
 ---
 
-## 💻 Software Setup
-0. Clone the DalESelfEBot package into your ros2 workspace.
+## 🖥️ GUI Setup & Execution
 
-1.Run the following command to download to dependencies for the image processor subsystem
- ```bash
-sudo apt update
-pip install "Pillow>=9.0.0" "rembg>=2.0.0" "onnxruntime>=1.10.0" "numpy>=1.21.0,<2.0"
-sudo apt install v4l-utils
-
-   ```
-
-2. **Build the Workspace**
-   ```bash
-   cd ~/ros2_ws
-   rosdep install --from-paths src --ignore-src -r -y
-   colcon build --packages-select ur3_control ur3_localisation img_prc img_prc_interface --symlink-install
-   source install/setup.bash
-   ```
-
-3. **Connect to the Robot**
-   ```bash
-   ros2 launch ur_robot_driver ur_control.launch.py \
-       ur_type:=ur3e \
-       robot_ip:=<robot_ip> \
-       launch_rviz:=true
-   ```
-
-341. . **Launch MoveIt (Optional)**
-   ```bash
-   ros2 launch ur_moveit_config ur_moveit.launch.py ur_type:=ur3e
-   ```
-
----
-
-## 🧭 Localisation Calibration
-
-1. **Start Localisation Node**
-   ```bash
-   ros2 run ur3_localisation localisation_node
-   ```
-
-2. **Save Canvas Corners**
-   - Move the robot (via freedrive) to each canvas corner.
-   - At each corner, run:
+1. **Launch the GUI**
+   - Run your main GUI script:
      ```bash
-     ros2 topic pub /save_position std_msgs/msg/Empty "{}"
-     ```
-   - Repeat for all 4 corners.
-
-3. **Exit Freedrive Mode**
-   - Once all corners are saved, the system computes the canvas plane.
-
----
-
-## 🎨 Performing a Drawing
-
-1. **Launch the Drawing System**
-   ```bash
-   ros2 launch ur3_control moveit_stack.launch.py ur_type:=ur3e
-   ```
-2. **Launch the Image Processing System**
-   ```bash
-   ros2 launch img_prc img_processor_launch.py camera_index:=<webcam_id>
-   ```
-   To check which webcam Ids available, run the following command which will list camera devices connected to the systems:
-   ```bash
-   v4l2-ctl --list-devices
-   ```
-
-  ![image](https://github.com/user-attachments/assets/1bcafaab-aa0b-4f34-8a89-7d9c28a29cee)
-
-  The terminal output should appear similar to the above, listing all connected camera devices. To find the camera index, read the output "/dev/video*"  
-  where * is the camera's index. Some webcams may have multiple index so try them all to see which one works.
-
-  If no webcam id is provided, the launcher will default to using id 0.
-
-3. **Use the GUI**
-   - Open the GUI interface.
-   - Click **Capture Image** to take a selfie.
-   - Review the processed image.
-   - Click **Start Drawing** to begin.
-
-4. **Continue Execution (If Needed)**
-   - If prompted, publish:
-     ```bash
-     ros2 topic pub /continue_execution std_msgs/msg/Empty "{}"
+     ros2 run ur3_control gui_node
      ```
 
-5. **Shutdown the System**
-   ```bash
-   ros2 topic pub /shutdown std_msgs/msg/Empty "{}"
-   ```
+2. **Open Settings Menu and Complete the Following in Order:**
+   - **Set Robot IP Address**
+   - **Launch UR System**
+   - **Localise Canvas**
+     - This will open a localisation window.
+     - Use Freedrive to move the robot to each corner of the canvas.
+     - Follow prompts: BL → BR → TR → TL.
+     - Press the button for each corner when positioned correctly.
+   - **Press Play on the Robot Teach Pendant**
+     - The GUI will show **Connected** once communication is established.
+   - **Launch Dale System**
+     - This causes the robot to move immediately.
+     - **Ensure the area is clear and someone is holding the E-stop.**
+     - Wait for the movement to finish before continuing.
 
 ---
 
-## 🛠️ Troubleshooting
+## 🤳 Taking a Selfie & Drawing
 
-| Issue                        | Solution                                                  |
-|-----------------------------|-----------------------------------------------------------|
-| Robot not moving            | Check connection, IP settings, and URCap config           |
-| Drawing inaccurate          | Re-do canvas localisation and calibration                 |
-| GUI not launching           | Ensure required packages are sourced and built            |
-| Safety stop on robot        | Check for collisions or try reducing motion speed         |
+1. **Capture the Image**
+   - In the GUI, click **Capture Image**.
+   - Wait for the image to process.
+   - The button will change to **Take Another** if successful.
+
+2. **Confirm the Processed Image**
+   - If happy, click **Draw** to send it to the robot.
+   - Confirm when prompted (clear area, hand on E-stop).
+
+3. **Drawing Controls**
+   - **Stop Drawing** halts execution.
+   - **Restart Drawing** resumes from where it left off.
+   - **Take Another** starts over with a new selfie.
+
+4. **Service End Effector (Settings Menu)**
+   - Only use if absolutely necessary.
+   - Can cause control state errors (e.g., tolerance violations).
+   - If system becomes unresponsive, seek technical assistance.
 
 ---
 
-## 📏 Tips for Best Results
+## ⚠️ Shutdown Procedure
 
-- Ensure consistent lighting (use the LED ring).
-- Hold still for 2–3 seconds when taking the selfie.
-- Use fine-tipped pens for better image resolution.
-- Replace paper and recalibrate if the canvas shifts.
+**Do not attempt to shut down or restart the system without technical support.**
 
----
-
-## 🧪 Validation
-
-- Run included test scripts for accuracy:
-  ```bash
-  ros2 test ur3_control test_tool_path_accuracy
-  ros2 test ur3_control test_tool_path_z_consistency
-  python3 scripts/plot_actualpath_against_desiredpath.py
-  ```
+Contact the DalESelfieBot team if issues arise during operation.
 
 ---
 
