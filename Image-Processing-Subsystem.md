@@ -33,6 +33,17 @@ The subsystem includes the following ROS 2 nodes:
 
 ---
 
+## Dependencies installation
+
+1.Run the following commands to download to dependencies for the image processor subsystem
+ ```bash
+sudo apt update
+pip install "Pillow>=9.0.0" "rembg>=2.0.0" "onnxruntime>=1.10.0" "numpy>=1.21.0,<2.0"
+sudo apt install v4l-utils
+   ```
+
+
+
 ## ⚙️ Launch Instructions
 
 Install the image_prc, image_interface package and dependencies following the steps in the user manual page. Afterwards, to launch all three main Ros2 nodes of the image processor together, use the following command in a terminal:
