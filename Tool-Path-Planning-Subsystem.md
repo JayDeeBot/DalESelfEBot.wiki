@@ -255,7 +255,7 @@ A: The drawing automatically scales to fit within the canvas margins. To change 
 
 ## Performance Metrics
 
-The path optimisation algorithm aims to reduce the total path length by at least 20%. Current performance meets this goal, however if edge image has less than 20 paths the reduction may be lower.
+The path optimisation algorithm aims to reduce the total path length by at least 15%. Current performance meets this goal, however if edge image has less than 20 paths the reduction may be lower.
 
 ## Future Improvements
 
